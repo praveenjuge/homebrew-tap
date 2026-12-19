@@ -1,12 +1,13 @@
 cask "viyal" do
-  version "0.1.0"
-  sha256 "cd76d55568344d0be15ae85afcfbeaa1b90b3d2aa4970908939b0b81bb0bd9e0"
+  version "0.1.2"
+  sha256 "317319bc9eb4af917436eb19e7350a35fa42353bba38ad77cca55fde12adbea5"
 
-  url "https://github.com/praveenjuge/viyal/releases/download/v#{version}/Viyal-0.1.0-universal.dmg"
+  url "https://github.com/praveenjuge/viyal/releases/download/v#{version}/Viyal-0.1.2-universal.dmg"
   name "Viyal"
   desc "Icon library manager for designers and developers"
   homepage "https://github.com/praveenjuge/viyal"
 
+  auto_updates true
   depends_on macos: :sequoia
 
   app "Viyal.app"
