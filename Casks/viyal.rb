@@ -1,8 +1,8 @@
 cask "viyal" do
-  version "0.1.2"
-  sha256 "317319bc9eb4af917436eb19e7350a35fa42353bba38ad77cca55fde12adbea5"
+  version "0.1.3"
+  sha256 "807736ec39f2a0dbc47c97181b41bb4f7c877d502fcd38e4f432516882d2a15c"
 
-  url "https://github.com/praveenjuge/viyal/releases/download/v#{version}/Viyal-0.1.2-universal.dmg"
+  url "https://github.com/praveenjuge/viyal/releases/download/v#{version}/Viyal-0.1.3-universal.dmg"
   name "Viyal"
   desc "Icon library manager for designers and developers"
   homepage "https://github.com/praveenjuge/viyal"
