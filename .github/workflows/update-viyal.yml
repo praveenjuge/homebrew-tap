@@ -1,0 +1,39 @@
+name: Update Viyal
+
+# Checks Viyal's latest release every hour and writes Casks/viyal.rb to match.
+# Uses only this repo's own token, so Viyal's release needs no secret for the tap.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write the cask for the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$(gh release view --repo praveenjuge/viyal --json tagName --jq .tagName 2>/dev/null || true)"
+          if [ -z "$TAG" ]; then echo "No Viyal release yet"; exit 0; fi
+          VERSION="${TAG#v}"
+          DMG="$(gh release view "$TAG" --repo praveenjuge/viyal --json assets --jq '.assets[].name | select(endswith(".dmg"))' | head -1)"
+          if [ -z "$DMG" ]; then echo "No DMG in $TAG"; exit 0; fi
+          if grep -q "version \"$VERSION\"" Casks/viyal.rb 2>/dev/null; then echo "Already on $VERSION"; exit 0; fi
+          gh release download "$TAG" --repo praveenjuge/viyal --pattern "$DMG" --dir /tmp/viyal
+          SHA="$(sha256sum "/tmp/viyal/$DMG" | cut -d' ' -f1)"
+          mkdir -p Casks
+          curl -fsSL "https://raw.githubusercontent.com/praveenjuge/viyal/$TAG/packaging/homebrew/viyal.rb" \
+            | sed -e "s/@VERSION@/$VERSION/" -e "s/@SHA256@/$SHA/" -e "s/@DMG@/$DMG/" > Casks/viyal.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/viyal.rb
+          git commit -m "Viyal $VERSION"
+          git push
